@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aboy Games – Top Up Game</title>
+<meta name="description" content="Top up Free Fire, Mobile Legends, PUBG Mobile dan game lainnya di Aboy Games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#"><span class="logo-mark">A</span><span id="storeName">Aboy Games</span></a>
+  <nav><a href="#games">Game</a><a href="#cara">Cara order</a></nav>
+  <div id="authArea" class="auth-area"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Isi ulang akunmu,<br>langsung lanjut main.</h1>
+    <p id="tagline"></p>
+    <a class="btn" href="#games">Pilih game</a>
+  </section>
+
+  <section id="games" class="wrap">
+    <h2>Pilih game</h2>
+    <div class="game-grid" id="gameGrid"></div>
+  </section>
+
+  <section id="order" class="wrap order" hidden>
+    <div class="order-head">
+      <button class="back" id="backBtn" type="button">‹ Ganti game</button>
+      <h2 id="orderTitle"></h2>
+    </div>
+    <div class="order-layout">
+      <div class="steps">
+        <div class="step">
+          <h3>1. Masukkan data akun</h3>
+          <div class="row">
+            <label>User ID<input id="uid" inputmode="numeric" placeholder="Contoh: 123456789"></label>
+            <label id="serverWrap">Server / Zone ID<input id="zone" inputmode="numeric" placeholder="Contoh: 2001"></label>
+          </div>
+        </div>
+        <div class="step">
+          <h3>2. Pilih nominal</h3>
+          <div class="item-grid" id="itemGrid"></div>
+        </div>
+        <div class="step">
+          <h3>3. Pilih pembayaran</h3>
+          <div class="pay-grid" id="payGrid"></div>
+        </div>
+      </div>
+      <aside class="summary">
+        <h3>Ringkasan</h3>
+        <dl>
+          <dt>Game</dt><dd id="sGame">–</dd>
+          <dt>Akun</dt><dd id="sAcc">–</dd>
+          <dt>Item</dt><dd id="sItem">–</dd>
+          <dt>Bayar via</dt><dd id="sPay">–</dd>
+          <dt>Biaya admin</dt><dd id="sFee">–</dd>
+        </dl>
+        <div class="total"><span>Total</span><strong id="sTotal">Rp0</strong></div>
+        <p class="error" id="err" role="alert"></p>
+        <p class="ok" id="ok" role="status"></p>
+        <button class="btn block" id="buyBtn" type="button">Buat pesanan</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="cara" class="wrap how">
+    <h2>Cara order</h2>
+    <ol>
+      <li>Masuk atau daftar (bisa pakai Google).</li>
+      <li>Pilih game dan masukkan ID akunmu.</li>
+      <li>Pilih nominal dan metode pembayaran.</li>
+      <li>Kirim pesanan lewat WhatsApp, lalu bayar sesuai arahan admin.</li>
+      <li>Item masuk ke akun setelah pembayaran dikonfirmasi.</li>
+    </ol>
+  </section>
+</main>
+
+<footer><p>© <span id="year"></span> Aboy Games. Website ini bukan afiliasi resmi dari penerbit game mana pun.</p></footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
